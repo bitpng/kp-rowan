@@ -1,0 +1,292 @@
+/* Custom styles to complement Bootstrap */
+
+/* Force light text color for all content inside dark cards, tables, and lists */
+.card, 
+.table, 
+.list-group-item, 
+.list-group-item strong,
+.list-group-item p,
+.list-group-item small {
+    color: var(--text-light) !important; 
+}
+
+/* Ensure disabled and readonly input field text is visible */
+.form-control:disabled, 
+.form-control[readonly], 
+.form-select:disabled, 
+.form-select[readonly] {
+    color: var(--text-light) !important;
+}
+
+/* Fix for the membership cards' benefit lists which use .list-unstyled li */
+.card .list-unstyled li {
+    color: var(--text-light) !important;
+}
+
+:root {
+    --primary-color: #ff6b00;
+    --primary-hover: #ff8533;
+    --dark-bg: #1a1a1a;
+    --light-bg: #2d2d2d;
+    --text-light: #ffffff;
+    --text-dark: #cccccc;
+    --border-color: rgba(255, 107, 0, 0.2);
+    --accent-color: #ff6b00; /* Using primary color as accent for consistency */
+}
+
+body {
+    background-color: var(--secondary-color);
+    color: var(--text-dark); /* Default body text color */
+}
+
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 280px;
+    flex-shrink: 0;
+    background-color: var(--primary-color);
+    color: var(--text-light);
+}
+
+.sidebar .nav-link {
+    color: var(--text-light);
+}
+
+.sidebar .nav-link.active {
+    background-color: var(--accent-color);
+    color: var(--text-dark);
+}
+
+.sidebar .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.main-content {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 2rem;
+}
+
+.card {
+    border: none;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    border-bottom: 1px solid var(--accent-color);
+    font-size: 1.25rem; /* Make card headers larger */
+}
+
+.card-header h5 {
+    font-size: 1.25rem; /* Ensure h5 within card-header is also large */
+}
+
+.card-body {
+    color: var(--text-dark); /* Ensure card body text is dark */
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--text-light) !important; /* Ensure button text is light for contrast */
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+}
+
+.btn-secondary {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: var(--text-light) !important; /* Ensure button text is light for contrast */
+}
+
+.table-dark {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+}
+
+.progress-bar {
+    background-color: var(--accent-color);
+}
+
+.text-primary {
+    color: var(--primary-color) !important; /* Explicitly use the defined primary color */
+}
+
+.text-warning {
+    color: var(--accent-color) !important; /* Explicitly use the defined accent color */
+}
+
+.bg-light {
+    background-color: #e9ecef !important;
+    color: var(--text-dark) !important; /* Ensure text on light backgrounds is dark */
+}
+
+.text-muted {
+    color: #6c757d !important; /* Keep default Bootstrap muted color for subtle text */
+}
+
+.welcome-card {
+    background-color: var(--light-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-light) !important; /* Ensure text is light */
+}
+.welcome-card h2 {
+    color: var(--accent-color) !important; /* Accent color for heading */
+}
+.welcome-card .lead, .welcome-card .fst-italic {
+    color: var(--text-light) !important;
+}
+
+/* --- Membership Pricing Cards --- */
+.pricing-card {
+    background-color: var(--light-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+.pricing-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+.tag {
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+.tag-popular {
+    background-color: #dc3545; /* Red for popular */
+}
+.tag-savings {
+    background-color: #0d6efd; /* Blue for savings */
+}
+.pricing-card .membership-name {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-top: 2.5rem; /* Space for the tag */
+    color: var(--text-light);
+}
+.pricing-card .price {
+    font-size: 3.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin: 1rem 0;
+}
+.pricing-card .price-freq {
+    color: var(--text-dark);
+    margin-bottom: 1.5rem;
+}
+.btn-join {
+    background-color: #008080; /* Teal color from image */
+    color: white;
+    border-radius: 30px;
+    padding: 0.75rem 2rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    border: none;
+    transition: background-color 0.3s;
+}
+.btn-join:hover {
+    background-color: #006666; /* Darker teal */
+    color: white;
+}
+.pricing-card hr {
+    border-color: var(--border-color);
+    margin: 1.5rem 0;
+}
+.pricing-card .benefits {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+}
+.pricing-card .benefits li {
+    margin-bottom: 0.75rem;
+    color: var(--text-light);
+}
+
+.quick-action-card:hover {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    border-color: var(--primary-color);
+}
+
+.modal-header h5, .modal-body {
+    color: #000;
+}
+
+.sidebar-footer {
+    position: sticky;
+    bottom: 0;
+    background-color: var(--dark-bg);
+}
+
+/* Admin pages - remove card popup styling, blend with page */
+.main-content .card {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+.main-content .card-header {
+    background-color: transparent;
+    border-bottom: 2px solid var(--primary-color);
+    padding: 0.75rem 0;
+    margin-bottom: 1rem;
+}
+
+.main-content .card-body {
+    padding: 0;
+}
+
+.main-content h3 {
+    color: var(--text-light);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Round table edges */
+.main-content .table-responsive {
+    border-radius: 0.75rem;
+    overflow: hidden;
+}
+
+.main-content .table {
+    border-radius: 0.75rem;
+    overflow: hidden;
+    margin-bottom: 0;
+}
+
+.main-content .table thead th:first-child {
+    border-top-left-radius: 0.75rem;
+}
+
+.main-content .table thead th:last-child {
+    border-top-right-radius: 0.75rem;
+}
+
+.main-content .table tbody tr:last-child td:first-child {
+    border-bottom-left-radius: 0.75rem;
+}
+
+.main-content .table tbody tr:last-child td:last-child {
+    border-bottom-right-radius: 0.75rem;
+}
